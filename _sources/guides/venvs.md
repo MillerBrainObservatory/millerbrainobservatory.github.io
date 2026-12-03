@@ -1,9 +1,8 @@
 (managing_uv)=
 # Virtual Environments
 
-One workflow for every repository: create a `.venv` with
-[uv](https://docs.astral.sh/uv/), activate it, install with `uv pip install`, run
-with `python`.
+Create a `.venv` with [uv](https://docs.astral.sh/uv/), activate it, install with
+`uv pip install`, run with `python`.
 
 ```bash
 uv venv --python 3.12.9
@@ -40,20 +39,20 @@ That is a valid fix for a broken environment.
 
 `uv venv` writes a `.venv` folder in the current directory. One environment can
 serve several repositories: create it once in a folder of its own
-(`~/envs/mbo/.venv`) and install each checkout into it with `uv pip install -e`.
+(`~/envs/myenv/.venv`) and install each checkout into it with `uv pip install -e`.
 
 ```bash
-mkdir -p ~/envs/mbo && cd ~/envs/mbo
+mkdir -p ~/envs/myenv && cd ~/envs/myenv
 uv venv --python 3.12.9
-source ~/envs/mbo/.venv/bin/activate
+source ~/envs/myenv/.venv/bin/activate
 uv pip install -e ~/repos/mbo_utilities
 ```
 
 Without activating, call the environment's interpreter by its path:
 
 ```bash
-~/envs/mbo/.venv/bin/python my_script.py
-uv pip install --python ~/envs/mbo/.venv/bin/python <package>
+~/envs/myenv/.venv/bin/python my_script.py
+uv pip install --python ~/envs/myenv/.venv/bin/python <package>
 ```
 
 ## Check which environment is running

@@ -53,7 +53,7 @@
     <script src="../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/jquery-noconflict.js?v=12818e64"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/guides/venvs.8e4e02f4-1c6a-4227-9a73-65c6ba80980d.js"></script>
+    <script defer="defer" src="../_static/tippy/guides/venvs.f87a6121-aba7-4e0d-a623-eb0f420b79a4.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guides/venvs';</script>
     <link rel="icon" href="../_static/mbo_hub_saph.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -350,9 +350,8 @@
                   
   <section id="virtual-environments">
 <span id="managing-uv"></span><h1>Virtual Environments<a class="headerlink" href="#virtual-environments" title="Link to this heading">#</a></h1>
-<p>One workflow for every repository: create a <code class="docutils literal notranslate"><span class="pre">.venv</span></code> with
-<a class="reference external" href="https://docs.astral.sh/uv/">uv</a>, activate it, install with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span></code>, run
-with <code class="docutils literal notranslate"><span class="pre">python</span></code>.</p>
+<p>Create a <code class="docutils literal notranslate"><span class="pre">.venv</span></code> with <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>, activate it, install with
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span></code>, run with <code class="docutils literal notranslate"><span class="pre">python</span></code>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12.9
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;mbo_utilities[all]&quot;</span>
@@ -420,16 +419,16 @@ That is a valid fix for a broken environment.</p>
 <h2>Create and activate<a class="headerlink" href="#create-and-activate" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">venv</span></code> writes a <code class="docutils literal notranslate"><span class="pre">.venv</span></code> folder in the current directory. One environment can
 serve several repositories: create it once in a folder of its own
-(<code class="docutils literal notranslate"><span class="pre">~/envs/mbo/.venv</span></code>) and install each checkout into it with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/envs/mbo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/envs/mbo
+(<code class="docutils literal notranslate"><span class="pre">~/envs/myenv/.venv</span></code>) and install each checkout into it with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/envs/myenv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/envs/myenv
 uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12.9
-<span class="nb">source</span><span class="w"> </span>~/envs/mbo/.venv/bin/activate
+<span class="nb">source</span><span class="w"> </span>~/envs/myenv/.venv/bin/activate
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>~/repos/mbo_utilities
 </pre></div>
 </div>
 <p>Without activating, call the environment’s interpreter by its path:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>~/envs/mbo/.venv/bin/python<span class="w"> </span>my_script.py
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>~/envs/mbo/.venv/bin/python<span class="w"> </span>&lt;package&gt;
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>~/envs/myenv/.venv/bin/python<span class="w"> </span>my_script.py
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>~/envs/myenv/.venv/bin/python<span class="w"> </span>&lt;package&gt;
 </pre></div>
 </div>
 </section>
